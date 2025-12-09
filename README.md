@@ -7,7 +7,6 @@ This project implements a **hybrid ensemble approach** combining transformer-bas
 * **Dual-Model Architecture:** Combines ELECTRA-Small (14M parameters) transformer with XGBoost gradient boosting for robust predictions
 * **Feature Engineering:** Extracts 19 linguistic features including sentiment, readability, emotional markers, and mental health keywords
 * **Class Balancing:** Implements SMOTE oversampling and weighted cross-entropy loss to handle severe class imbalance
-* **Optimized for Apple Silicon:** Leverages M4 Pro GPU (MPS) for 35-minute faster training compared to CPU
 * **Ensemble Optimization:** Automatically finds optimal weight combination between models through grid search
 * **Comprehensive Visualizations:** Generates learning curves, confusion matrices, word clouds, and performance comparisons
 
@@ -90,7 +89,7 @@ The system employs a **two-stage ensemble approach**:
 ## 📂 Project Structure
 
 ```text
-├── Mental_Health_ELECTRA_Enhanced.ipynb  # Main notebook with full pipeline
+├── CS607_project_Mohammed_Alanazi.ipynb  # Main notebook with full pipeline
 ├── data/
 │   ├── mental_data.csv                   # Training set (~42K samples)
 │   └── mental_val_data.csv               # Validation set (~10.5K samples)
@@ -119,12 +118,11 @@ cd Mental-Health-Sentiment-Analysis
 ### 2. Create Environment (Recommended)
 ```bash
 # Using conda (recommended for Apple Silicon)
-conda create -n mental_health python=3.11 -y
-conda activate mental_health
+conda create -n arm64 python=3.11 -y
+conda activate arm64
 
-# Or using venv
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+# Or using venv your own environment
+
 ```
 
 ### 3. Install Dependencies
@@ -160,7 +158,7 @@ Download from [Kaggle](https://www.kaggle.com/datasets/suchintikasarkar/sentimen
 
 ### Option 1: Jupyter Notebook (Recommended)
 ```bash
-jupyter notebook Mental_Health_ELECTRA_Enhanced.ipynb
+jupyter CS607_project_Mohammed_Alanazi.ipynb
 ```
 Run all cells sequentially. The pipeline will:
 1. Load and explore the dataset
@@ -234,20 +232,7 @@ The notebook generates comprehensive visualizations:
 - Identify at-risk communities
 - Research tool for mental health studies
 
-## ⚠️ Important Disclaimers
-
-### Clinical Use
-🚨 **This model is NOT a replacement for professional mental health diagnosis**
-- Use only for screening/triage, not diagnosis
-- Always escalate to qualified professionals
-- Consider as a support tool, not decision-maker
-
-### Data Privacy
-- Do NOT use on identifiable personal data without consent
-- Comply with HIPAA/GDPR if applicable
-- Anonymize all text inputs
-
-### Model Limitations
+## Model Limitations
 - Trained on English text only
 - May not generalize to other languages/cultures
 - Sensitive to typos and informal language
@@ -257,31 +242,27 @@ The notebook generates comprehensive visualizations:
 
 ### Model Enhancements
 - **BERT-base/RoBERTa:** Test larger models (110M params) for +1-2% accuracy
+_ **GPTs**: Explore few-shot learning with GPT-3.5/4
 - **Multi-task Learning:** Train on related tasks (emotion detection, sentiment)
 - **Data Augmentation:** Paraphrasing, back-translation for minority classes
 - **Active Learning:** Selectively label hard examples
 
-### Deployment
-- **FastAPI Service:** REST API for real-time inference
-- **Model Quantization:** INT8 for 4x faster inference
-- **ONNX Export:** Cross-platform compatibility
-- **Cloud Deployment:** AWS Lambda / Google Cloud Run
+
 
 ## 🎓 Academic Integrity & Acknowledgments
 
-This project was developed as a course project for **CS607 - Natural Language Processing** at Prince Sattam bin Abdulaziz University.
+This project was developed as a course project for **CS607 – Advanced Natural Languages Processing** at Prince Sattam bin Abdulaziz University.
 
 ### Original Contributions
 - Hybrid ensemble architecture combining ELECTRA-Small + XGBoost
 - 19-feature linguistic engineering pipeline
-- Apple Silicon (M4 Pro MPS) optimization
 - Comprehensive benchmarking and visualization
 
 ### References & Resources
 - **Dataset:** [Kaggle - Mental Health Sentiment Analysis](https://www.kaggle.com/datasets/suchintikasarkar/sentiment-analysis-for-mental-health) by Suchintan Kar Sarkar
-- **ELECTRA:** [Clark et al. (2020)](https://arxiv.org/abs/2003.10555) - Replaced Token Detection
+- **ELECTRA:** [Clark et al. (2020)](https://arxiv.org/abs/2003.10555) 
 - **Transformers:** [HuggingFace Transformers Library](https://huggingface.co/docs/transformers)
-- **XGBoost:** [Chen & Guestrin (2016)](https://arxiv.org/abs/1603.02754) - Gradient Boosting
+- **XGBoost:** [Chen & Guestrin (2016)](https://arxiv.org/abs/1603.02754) 
 
 ## 📝 Citation
 
@@ -289,11 +270,11 @@ If you use this project in your research or work, please cite:
 
 ```bibtex
 @misc{alanazi2024mental,
-  author = {Alanazi, Mohammed Mizan},
+  author = {Alanazi, Mohammed M.},
   title = {Mental Health Sentiment Analysis Using Ensemble Deep Learning},
   year = {2024},
   institution = {Prince Sattam bin Abdulaziz University},
-  course = {CS607 - Natural Language Processing}
+  course = {CS607 – Advanced Natural Languages Processing}
 }
 ```
 
@@ -317,26 +298,25 @@ pip install tf-keras
 per_device_train_batch_size=8  # instead of 16
 ```
 
-## 📞 Contact & Support
+## Contact 
 
-**Author:** Mohammed Mizan Alanazi  
+**Author:** Mohammed M. Alanazi  
 **Email:** m.alenezi1994@gmail.com  
 **Institution:** Prince Sattam bin Abdulaziz University  
-**Course:** CS607 - Natural Language Processing  
+**Course:** CS607 – Advanced Natural Languages Processing 
 **Semester:** Fall 2024/2025
 
 ### Getting Help
 - 🐛 **Bug Reports:** Open an issue on GitHub
-- 💬 **Questions:** Start a discussion
-- 📧 **Direct Contact:** m.alenezi1994@gmail.com
+- 📧 **Email Me:** m.alenezi1994@gmail.com
 
 ## 🌟 Acknowledgments
 
 Special thanks to:
+- **Dr. Abdu Gumaei** for supervision and guidance
 - **Kaggle Community** for providing the mental health dataset
 - **HuggingFace** for pre-trained models and transformers library
 - **Google AI** for ELECTRA architecture
-- **Prince Sattam bin Abdulaziz University** for academic support
 
 ## 🎉 Thank You!
 
@@ -351,6 +331,5 @@ Special thanks to:
 ---
 
 **Made with ❤️ by Mohammed M. Alanazi**  
-**Building AI solutions for mental health support**
 
 ### Happy Coding! 🚀
